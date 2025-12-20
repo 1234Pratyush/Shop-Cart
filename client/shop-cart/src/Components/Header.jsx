@@ -1,31 +1,31 @@
-import React from "react";
-import { Search, ShoppingCart, LogIn } from "lucide-react";
+import { Search, ShoppingCart } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   return (
     <header className="border h-20 flex items-center relative px-6">
       {/* Logo (Left) */}
       <div className="mx-8">
-        <a href="/" className="text-4xl font-bold">
+        <Link to="/" className="text-4xl font-bold">
           <span className="text-green-600">shop</span>cart
           <span className="text-green-600">.</span>
-        </a>
+        </Link>
       </div>
 
       {/* Center Navigation */}
       <nav className="absolute left-1/2 -translate-x-1/2 flex items-center gap-6">
-        <a href="/" className="text-gray-500 font-medium">
+        <Link to="/" className="text-gray-500 font-medium hover:text-green-600 transition">
           Home
-        </a>
-        <a href="/shop" className="text-gray-500 font-medium">
+        </Link>
+        <Link to="/shop" className="text-gray-500 font-medium hover:text-green-600 transition">
           Shop
-        </a>
-        <a href="/seller" className="text-gray-500 font-medium">
+        </Link>
+        <Link to="/seller" className="text-gray-500 font-medium hover:text-green-600 transition">
           Seller
-        </a>
-        <a href="/admin" className="text-gray-500 font-medium">
+        </Link>
+        <Link to="/admin" className="text-gray-500 font-medium hover:text-green-600 transition">
           Admin
-        </a>
+        </Link>
 
         {/* Search Bar */}
         <div className="relative">
@@ -36,7 +36,7 @@ const Header = () => {
           <input
             type="text"
             placeholder="Search products"
-            className="pl-10 pr-13 py-2  border rounded-4xl focus:outline-none "
+            className="pl-10 pr-13 py-2 border rounded-4xl focus:outline-none"
           />
         </div>
       </nav>
@@ -44,10 +44,10 @@ const Header = () => {
       {/* Right Side (Cart + Login) */}
       <div className="ml-auto flex items-center gap-6">
         {/* Cart */}
-        <a href="/cart" className="flex items-center gap-2 font-medium">
+        <Link to="/cart" className="flex items-center gap-2 font-medium hover:text-green-600 transition">
           <ShoppingCart size={20} />
           <span>Cart</span>
-        </a>
+        </Link>
 
         {/* Login Button */}
         <button className="flex items-center gap-2 bg-green-500 text-white px-7 py-2 rounded-4xl hover:bg-green-600 transition cursor-pointer">

@@ -1,27 +1,25 @@
-import './App.css'
-import LandingPage from './Pages/LandingPage'
+import './App.css';
+import { Routes, Route } from 'react-router-dom';
 import Header from './Components/Header';
-import Main from './Components/Main';
-import LatestProducts from './Components/LatestProducts';
-import BestsellingProducts from './Components/BestsellingProducts';
-import Specifications from './Components/Specifications';
-import Newsletter from './Components/Newsletter';
-
+import Footer from './Components/Footer';
+import LandingPage from './Pages/LandingPage';
+import Shop from './Pages/Shop';
 
 function App() {
-
-
-return (
-  <div className="">
-    <Header />
-    <Main/>
-    <LatestProducts/>
-    <BestsellingProducts/>
-    <Specifications/>
-    <Newsletter/>
-    
-  </div>
-);
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/shop" element={<Shop />} />
+        </Routes>
+      </main>
+      
+      <Footer />
+    </div>
+  );
 }
 
-export default App
+export default App;

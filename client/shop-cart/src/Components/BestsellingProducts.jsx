@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 // import images (1 to 8 only)
 import image1 from "../assets/images/products/image1.webp";
@@ -73,10 +74,12 @@ const BestsellingProducts = () => {
 
           <p className="text-sm text-slate-600 mt-1 flex justify-center gap-2">
             Showing 8 of 12 products
+            <Link to="/shop">
             <span className="text-green-500 cursor-pointer flex items-center gap-1 font-semibold">
               View more
               <ArrowRight size={16} strokeWidth={1.5} />
             </span>
+            </Link>
           </p>
         </div>
 
