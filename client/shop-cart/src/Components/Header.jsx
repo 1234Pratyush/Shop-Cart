@@ -12,8 +12,8 @@ const Header = () => {
         </Link>
       </div>
 
-      {/* Center Navigation */}
-      <nav className="absolute left-1/2 -translate-x-1/2 flex items-center gap-6">
+      {/* Center Navigation - Hidden on small screens */}
+      <nav className="absolute left-1/2 -translate-x-1/2 hidden md:flex items-center gap-6">
         <Link to="/" className="text-gray-500 font-medium hover:text-green-600 transition">
           Home
         </Link>
@@ -27,8 +27,8 @@ const Header = () => {
           Admin
         </Link>
 
-        {/* Search Bar */}
-        <div className="relative">
+        {/* Search Bar - Hidden on medium, visible on large screens */}
+        <div className="relative hidden lg:block">
           <Search
             size={18}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-700"
@@ -43,8 +43,8 @@ const Header = () => {
 
       {/* Right Side (Cart + Login) */}
       <div className="ml-auto flex items-center gap-6">
-        {/* Cart */}
-        <Link to="/cart" className="flex items-center gap-2 font-medium hover:text-green-600 transition">
+        {/* Cart - Hidden on small screens */}
+        <Link to="/cart" className="hidden md:flex items-center gap-2 font-medium hover:text-green-600 transition">
           <ShoppingCart size={20} />
           <span>Cart</span>
         </Link>
