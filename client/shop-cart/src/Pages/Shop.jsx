@@ -3,10 +3,13 @@ import image2 from "../assets/images/products/image2.webp";
 import image3 from "../assets/images/products/image3.webp";
 import image4 from "../assets/images/products/image4.webp";
 import image5 from "../assets/images/products/image5.webp";
-import image6 from "../assets/images/products/image6.webp";
 import image7 from "../assets/images/products/image7.webp";
 import image8 from "../assets/images/products/image8.webp";
-import image9 from "../assets/images/products/image9.webp";
+import smartspeaker from "../assets/images/products/smartspeaker.webp";
+import speaker from "../assets/images/products/speaker.webp";
+import tablelamp from "../assets/images/products/tablelamp.webp";
+import whitewatch from "../assets/images/products/whitewatch.webp";
+
 
 const products = [
   { id: 1, name: "Smart Home Cleaner", price: "₹499", image: image1 },
@@ -14,12 +17,12 @@ const products = [
   { id: 3, name: "Apple Smart Watch", price: "₹19,999", image: image3 },
   { id: 4, name: "Apple Wireless Earbuds", price: "₹6,499", image: image4 },
   { id: 5, name: "Wireless Headphones", price: "₹6,999", image: image5 },
-  { id: 6, name: "Portable Speaker", price: "₹3,499", image: image6 },
+  { id: 6, name: "Portable Speaker", price: "₹3,499", image: speaker },
   { id: 7, name: "Smart Pen for iPad", price: "₹8,999", image: image7 },
   { id: 8, name: "Security Cameras", price: "₹999", image: image8 },
-  { id: 9, name: "Home Theatre", price: "₹12,999", image: image9 },
-  { id: 10, name: "Gaming Mouse", price: "₹1,499", image: image2 },
-  { id: 11, name: "Smart Watch Pro", price: "₹24,999", image: image3 },
+  { id: 9, name: "Home Theatre", price: "₹12,999", image: smartspeaker },
+  { id: 10, name: "Table Lamp", price: "₹1,499", image: tablelamp },
+  { id: 11, name: "White Smart Watch", price: "₹24,999", image: whitewatch },
   { id: 12, name: "Bluetooth Earbuds", price: "₹3,999", image: image4 },
 ];
 
