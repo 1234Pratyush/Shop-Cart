@@ -2,15 +2,19 @@ import express from 'express'
 import dotenv  from 'dotenv'
 import cookieParser from 'cookie-parser'
 import connectDB from './config/database.js';
+import userRoute from './routes/user.route.js';
 
 
 const app  = express();
-dotenv.config()
+dotenv.config();
 app.use(cookieParser());
-app.use(express.json())
+app.use(express.json());
 
 
 const PORT=process.env.PORT || 3000
+
+
+app.use('/api/user',userRoute)
 
 const startServer = async()=>{
     try{
