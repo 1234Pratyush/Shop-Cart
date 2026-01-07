@@ -4,6 +4,9 @@ import Header from './Components/Header';
 import Footer from './Components/Footer';
 import LandingPage from './Pages/LandingPage';
 import Shop from './Pages/Shop';
+import Signup from './Pages/Signup';
+import Login from './Pages/Login';
+
 
 function App() {
   return (
@@ -14,6 +17,8 @@ function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/shop" element={<Shop />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/login" element={<Login />} />
         </Routes>
       </main>
       

@@ -1,9 +1,12 @@
 import { Router } from "express";
-const userRoute = Router();
-import {login,signup} from '../controllers/user.controller.js';
 
-userRoute.post('/signup',signup)
-userRoute.post('/login',login)
+import {login,signup,logout} from '../controllers/user.controller.js';
+
+const userRoute = Router();
+
+userRoute.post('/signup',signup);
+userRoute.post('/login',login);
+userRoute.post("/logout", logout);
 
 export default userRoute
 
