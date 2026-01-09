@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { User, Mail, Lock, Eye, EyeOff } from "lucide-react";
 import axios from "axios";
 import { API_URL } from "../api/config";
+import { toast } from "react-toastify";
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -23,8 +24,10 @@ const Signup = () => {
     try {
       const response = await axios.post(`${API_URL}/user/signup`, formData, { withCredentials: true });
       console.log("Signup successful:", response.data);
+      toast.success("Signup Successful")
       navigate("/login");
     } catch (err) {
+      toast.err(err.response.data.message)
       console.log("Error:", err.message);
     }
   };

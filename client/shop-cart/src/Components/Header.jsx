@@ -66,7 +66,7 @@ const Header = () => {
         </Link>
 
         {/* Login Button */}
-        <Link to="/signup">
+        <Link to="/login">
           <button className="flex items-center gap-2 bg-green-500 text-white px-7 py-2 rounded-4xl hover:bg-green-600 transition cursor-pointer">
             Login
           </button>

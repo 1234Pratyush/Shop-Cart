@@ -6,11 +6,13 @@ import LandingPage from './Pages/LandingPage';
 import Shop from './Pages/Shop';
 import Signup from './Pages/Signup';
 import Login from './Pages/Login';
-
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function App() {
   return (
     <div className="min-h-screen flex flex-col">
+      <ToastContainer position="top-right" autoClose={3000} />
       <Header />
       
       <main className="flex-1">
