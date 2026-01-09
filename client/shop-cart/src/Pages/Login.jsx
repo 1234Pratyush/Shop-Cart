@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+import axios from "axios";
+import { API_URL } from "../api/config";
 
 const Login = () => {
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: "",
@@ -13,9 +16,17 @@ const Login = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Login data:", formData);
+    try {
+      const response = await axios.post(`${API_URL}/user/login`, formData, {
+        withCredentials: true,
+      });
+      console.log("Login successful:", response.data);
+      navigate("/");
+    } catch (err) {
+      console.log("Error:", err.message);
+    }
   };
 
   return (
@@ -94,7 +105,8 @@ const Login = () => {
             {/* Login Button */}
             <button
               type="submit"
-              className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-green-200 cursor-pointer"
+              className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-3 rounded-xl 
+              transition-all shadow-lg shadow-green-200 cursor-pointer"
             >
               Login
             </button>

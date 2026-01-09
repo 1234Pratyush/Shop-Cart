@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { User, Mail, Lock, Eye, EyeOff } from "lucide-react";
+import axios from "axios";
+import { API_URL } from "../api/config";
 
 const Signup = () => {
-
-
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
-    name: "",
+    firstName: "",
+    lastName: "",
     email: "",
     password: "",
   });
@@ -16,9 +18,15 @@ const Signup = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Signup data:", formData);
+    try {
+      const response = await axios.post(`${API_URL}/user/signup`, formData, { withCredentials: true });
+      console.log("Signup successful:", response.data);
+      navigate("/login");
+    } catch (err) {
+      console.log("Error:", err.message);
+    }
   };
 
   return (
@@ -33,10 +41,10 @@ const Signup = () => {
         {/* Form Card */}
         <div className="bg-white rounded-2xl shadow-xl shadow-gray-200/50 p-8">
           <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Name Field */}
+          
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Full Name
+                First Name
               </label>
               <div className="relative">
                 <User
@@ -45,10 +53,32 @@ const Signup = () => {
                 />
                 <input
                   type="text"
-                  name="name"
-                  value={formData.name}
+                  name="firstName"
+                  value={formData.firstName}
                   onChange={handleChange}
-                  placeholder="Enter your name"
+                  placeholder="Enter your first name"
+                  className="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100 transition"
+                  required
+                />
+              </div>
+            </div>
+
+    
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Last Name
+              </label>
+              <div className="relative">
+                <User
+                  size={18}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                />
+                <input
+                  type="text"
+                  name="lastName"
+                  value={formData.lastName}
+                  onChange={handleChange}
+                  placeholder="Enter your last name"
                   className="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100 transition"
                   required
                 />
@@ -127,7 +157,8 @@ const Signup = () => {
             Already have an account?{" "}
             <Link
               to="/login"
-              className="text-green-600 font-semibold hover:text-green-700 transition">
+              className="text-green-600 font-semibold hover:text-green-700 transition"
+            >
               Login
             </Link>
           </p>
